@@ -78,6 +78,7 @@ const PAINTINGS = [
   { id: "taulu50", src: "images/taulu50.webp", title: "Lento",                  size: "88×130cm", medium: "Öljymaalaus", category: "linnut" },
   { id: "taulu51", src: "images/taulu51.webp", title: "Kukkoilijat",            size: "130×88cm", medium: "Öljymaalaus", category: "linnut" },
   { id: "taulu52", src: "images/taulu52.webp", title: "Kiviharjuräme",          size: "60×80cm",  medium: "Öljymaalaus", category: "maisemat" },
+  { id: "taulu53", src: "images/taulu53.webp", title: "Teerenpelit",            size: "80×60cm",  medium: "Öljymaalaus", category: "linnut" },
 ];
 
 const CATEGORIES = [
