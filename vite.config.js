@@ -15,5 +15,6 @@ const previewHeaders = Object.fromEntries(
 export default defineConfig({
   plugins: [react()],
   base: '/',
-  preview: { headers: previewHeaders },
+  server: { host: 'localhost' },
+  preview: { host: 'localhost', headers: previewHeaders },
 })
