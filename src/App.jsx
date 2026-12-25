@@ -154,6 +154,7 @@ function PageLink({ page, navigate, children, onNavigate, ...props }) {
 }
 
 function Nav({ page, setPage }) {
+  const menuButtonRef = useRef(null);
   const [open, setOpen] = useState(false);
   const navRef = useRef(null);
   const links = [
@@ -177,9 +178,16 @@ function Nav({ page, setPage }) {
   }, [open]);
 
   return (
-    <nav ref={navRef} aria-label="Päävalikko" style={{ position:"relative" }}>
+    <nav ref={navRef} aria-label="Päävalikko" style={{ position:"relative" }}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          setOpen(false);
+          menuButtonRef.current?.focus();
+        }
+      }}>
       {/* Hamburger button — visible only on mobile via CSS class */}
       <button
+        ref={menuButtonRef}
         className="hamburger"
         onClick={() => setOpen(!open)}
         aria-label={open ? "Sulje valikko" : "Avaa valikko"}
@@ -461,19 +469,21 @@ function GatePanel({ onOpen }) {
 }
 
 function NudeSection({ setModal }) {
+  const headingRef = useRef(null);
   const [state, setState] = useState("closed"); // "closed" | "revealing" | "open"
   const timerRef = useRef(null);
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
   const handleOpen = () => {
+    headingRef.current?.focus();
     setState("revealing");
     timerRef.current = setTimeout(() => setState("open"), 1050);
   };
 
   return (
     <div id="ihmishahmo" className="category-block">
-      <h3 className="category-title">Ihmishahmo taiteessa</h3>
+      <h3 ref={headingRef} tabIndex={-1} className="category-title">Ihmishahmo taiteessa</h3>
 
       {state === "closed" ? (
         <GatePanel onOpen={handleOpen}/>
@@ -681,8 +691,7 @@ export default function App() {
         padding:"0 2rem", height:64,
       }}>
         <PageLink page="home" navigate={navigate}
-          style={{ textDecoration:"none", textAlign:"left" }}
-          aria-label="Etusivulle">
+          style={{ textDecoration:"none", textAlign:"left" }}>
           <div style={{ fontFamily:"var(--font-display)", fontSize:"1.45rem", fontWeight:400, color:"var(--cream)", letterSpacing:"0.1em", lineHeight:1 }}>
             Hakalahti
           </div>
